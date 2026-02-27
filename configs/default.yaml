@@ -1,0 +1,45 @@
+seed: 42
+device: cuda
+
+data:
+  mode: features   # "features" or "patches"
+  train_csv: data/train.csv
+  val_csv: data/val.csv
+  test_csv: data/test.csv
+  num_classes: 4
+  patch_size: 224
+
+  # If mode="features": each row points to a .npy feature matrix [N, d] and coords [N,2]
+  feature_dim: 1024
+
+model:
+  M: 64
+  K: 20
+  k_nn: 8
+  tau_p: 512.0
+  tau_g: 0.5
+  L: 1
+
+  gabor:
+    T: 6
+    F: 3
+    sigma: 2.5
+    gamma: 0.5
+    phi: 0.0
+    ksize: 21
+
+text:
+  encoder: openclip   # "openclip" or "conch_stub"
+  model_name: "ViT-B-32"
+  pretrained: "laion2b_s34b_b79k"
+  max_length: 77
+  anchors_path: "assets/concept_anchors.json"
+
+train:
+  epochs: 100
+  batch_size: 16
+  lr: 1.0e-4
+  weight_decay: 1.0e-5
+  early_stop_patience: 15
+  log_every: 10
+  save_dir: "checkpoints"
